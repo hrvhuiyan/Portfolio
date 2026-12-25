@@ -60,5 +60,21 @@
   }
 
   var year = document.getElementById('year');
+
+(function () {
+  'use strict';
+  document.querySelectorAll('.grid').forEach(function (grid) {
+    grid.querySelectorAll('.reveal').forEach(function (item, index) {
+      item.style.setProperty('--reveal-delay', (index % 3) * 0.12 + 's');
+    });
+  });
+  var header = document.querySelector('.site-header');
+  if (!header) return;
+  function onScroll() {
+    header.classList.toggle('scrolled', window.scrollY > 10);
+  }
+  window.addEventListener('scroll', onScroll, { passive: true });
+  onScroll();
+})();
   if (year) year.textContent = new Date().getFullYear();
 })();
